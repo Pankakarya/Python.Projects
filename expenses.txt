@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW - The Ultimate Driving Machine</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background: linear-gradient(to bottom, #f0f0f0, #fff);
+        }
+        header {
+            background: #000;
+            color: #fff;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        a {
+            color: #fff;
+            text-decoration: none;
+        }
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: #fff;
+            min-height: 100vh;
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+        .cta-button {
+            background: #fff;
+            color: #007bff;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        .cta-button:hover {
+            transform: scale(1.1);
+        }
+        #models {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .car-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .car-card:hover {
+            transform: translateY(-10px);
+        }
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+        @media (max-width: 768px) {
+            #hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">BMW</div>
+            <ul>
+                <li><a href="#models">Models</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Drive the Future</h1>
+            <p>Experience luxury, performance, and innovation with BMW.</p>
+            <a href="#models" class="cta-button">Explore Models</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://via.placeholder.com/800x400?text=BMW+Car" alt="BMW Car">
+        </div>
+    </section>
+    
+    <section id="models">
+        <h2>Our Iconic Models</h2>
+        <div class="car-grid">
+            <div class="car-card">
+                <img src="https://via.placeholder.com/300x200?text=BMW+X5" alt="BMW X5">
+                <h3>X5</h3>
+                <p>SUV excellence redefined.</p>
+            </div>
+            <div class="car-card">
+                <img src="https://via.placeholder.com/300x200?text=BMW+3+Series" alt="BMW 3 Series">
+                <h3>3 Series</h3>
+                <p>The sporty sedan for every road.</p>
+            </div>
+            <div class="car-card">
+                <img src="https://via.placeholder.com/300x200?text=BMW+i8" alt="BMW i8">
+                <h3>i8</h3>
+                <p>Electric performance meets design.</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2023 BMW. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Simple hero animation on load
+        window.addEventListener('load', () => {
+            const hero = document.getElementById('hero');
+            hero.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
